@@ -180,7 +180,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const addProject = async (p: Project) => {
-    await setDoc(doc(db, 'projects', p.id), p);
+    const projectWithArrays = {
+      ...p,
+      logs: [],
+      documents: []
+    };
+    await setDoc(doc(db, 'projects', p.id), projectWithArrays);
     withLog(state, 'Project Created', `Created new project: ${p.name}`);
   };
 
