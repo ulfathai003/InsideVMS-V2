@@ -180,13 +180,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const addProject = async (p: Project) => {
-    const projectWithArrays = {
-      ...p,
-      logs: [],
-      documents: []
-    };
-    await setDoc(doc(db, 'projects', p.id), projectWithArrays);
-    withLog(state, 'Project Created', `Created new project: ${p.name}`);
+    try {
+      console.log("Attempting to add project:", p);
+      if (!state.currentUser) throw new Error("No authenticated user session found");
+      
+      const projectWithArrays = {
+        ...p,
+        logs: [],
+        documents: [],
+        createdAt: new Date().toISOString()
+      };
+      
+      await setDoc(doc(db, 'projects', p.id), projectWithArrays);
+      console.log("Project created successfully in Firestore");
+      withLog(state, 'Project Created', `Created new project: ${p.name}`);
+    } catch (error) {
+      console.error("FATAL: Failed to create project:", error);
+      alert("System Error: Unable to save project. " + (error as Error).message);
+    }
   };
 
   const updateProjectProgress = async (id: string, progress: number) => {

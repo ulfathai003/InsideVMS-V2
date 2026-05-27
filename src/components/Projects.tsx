@@ -373,7 +373,7 @@ export default function Projects() {
                 <label className="block heavy-text text-sm uppercase mb-2">Assign To Lead Agent</label>
                 <select value={formData.assignedUserId} onChange={e=>setFormData({...formData, assignedUserId: e.target.value})} className="bauhaus-input">
                    <option value="">-- Unassigned --</option>
-                   {users.filter(u => u.role === 'USER').map(u => (
+                   {users.map(u => (
                      <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
                    ))}
                 </select>
