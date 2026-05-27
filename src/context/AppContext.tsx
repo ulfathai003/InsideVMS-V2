@@ -94,11 +94,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   };
 
-  const withLog = (s: AppState, action: string, details: string) => {
-    const log = generateLog(s, action, details);
-    if (log) {
-      setDoc(doc(db, 'logs', log.id), log);
-    }
+  const withLog = (s: AppState, action: string, details: string, userOverride?: User) => {
+    const user = userOverride || s.currentUser;
+    if (!user) return;
+    const log: ActivityLog = {
+      id: 'log_' + Date.now() + Math.random().toString(36).substring(7),
+      userId: user.id,
+      userName: user.name,
+      action,
+      details,
+      timestamp: new Date().toISOString()
+    };
+    setDoc(doc(db, 'logs', log.id), log);
   };
 
   const login = async (email: string, password: string) => {
@@ -153,7 +160,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     localStorage.setItem('vms_current_user', JSON.stringify(appUser));
     setState((s) => ({ ...s, currentUser: appUser }));
-    withLog(state, 'Login', `Private user ${appUser.name} logged in successfully.`);
+    withLog(state, 'Login', `Private user ${appUser.name} logged in successfully.`, appUser);
   };
 
   const logout = async () => {
