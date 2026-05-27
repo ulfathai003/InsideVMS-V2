@@ -19,7 +19,7 @@ interface AppContextType extends AppState {
   logout: () => void;
   toggleRole: () => void;
   registerUser: (name: string, email: string, role: 'ADMIN' | 'USER') => void;
-  addProject: (p: Project) => void;
+  addProject: (p: Project) => Promise<boolean>;
   updateProjectProgress: (id: string, progress: number) => void;
   assignProject: (projectId: string, userId: string) => void;
   addProjectLog: (id: string, text: string, amount: number) => void;
@@ -186,24 +186,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
     withLog(state, 'Registration', `New user "${name}" (Role: ${role}) registered successfully`);
   };
 
-  const addProject = async (p: Project) => {
+  const addProject = async (p: Project): Promise<boolean> => {
     try {
-      console.log("Attempting to add project:", p);
-      if (!state.currentUser) throw new Error("No authenticated user session found");
+      console.log("[VMS] Attempting to add project:", JSON.stringify(p));
+      if (!state.currentUser) {
+        alert("ERROR: No user session. Please log out and log back in.");
+        return false;
+      }
       
-      const projectWithArrays = {
-        ...p,
+      const projectData = {
+        id: p.id,
+        name: p.name,
+        type: p.type,
+        status: p.status || 'Planning',
+        progress: p.progress || 0,
+        budget: Number(p.budget) || 0,
+        spent: Number(p.spent) || 0,
+        location: p.location || '',
+        assignedUserId: p.assignedUserId || '',
         logs: [],
         documents: [],
         createdAt: new Date().toISOString()
       };
       
-      await setDoc(doc(db, 'projects', p.id), projectWithArrays);
-      console.log("Project created successfully in Firestore");
+      console.log("[VMS] Writing to Firestore:", JSON.stringify(projectData));
+      await setDoc(doc(db, 'projects', p.id), projectData);
+      console.log("[VMS] Project written to Firestore successfully!");
       withLog(state, 'Project Created', `Created new project: ${p.name}`);
-    } catch (error) {
-      console.error("FATAL: Failed to create project:", error);
-      alert("System Error: Unable to save project. " + (error as Error).message);
+      return true;
+    } catch (error: any) {
+      console.error("[VMS] FATAL: Failed to create project:", error);
+      alert("Failed to create project: " + (error?.message || String(error)));
+      return false;
     }
   };
 

@@ -72,11 +72,14 @@ export default function Projects() {
     name: '', type: 'Interior', budget: 0, location: '', assignedUserId: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name) return;
+    if (!formData.name) {
+      alert("Please enter a project name.");
+      return;
+    }
     
-    addProject({
+    const success = await addProject({
       id: 'prj_' + Date.now(),
       name: formData.name,
       type: formData.type as any,
@@ -87,7 +90,11 @@ export default function Projects() {
       location: formData.location,
       assignedUserId: formData.assignedUserId || undefined
     });
-    setShowAddForm(false);
+    
+    if (success) {
+      setShowAddForm(false);
+      setFormData({ name: '', type: 'Interior', budget: 0, location: '', assignedUserId: '' });
+    }
   };
 
   const handleAddLog = (projectId: string) => {
