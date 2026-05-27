@@ -43,19 +43,26 @@ export default function Logs() {
                       {new Date(log.timestamp).toLocaleString()}
                     </td>
                     <td className="p-4 border-r border-luxury-border/50">
-                      <span className="font-medium text-sm text-luxury-navy flex items-center gap-2">
-                        <div className="w-5 h-5 rounded-full bg-luxury-bg border border-luxury-border flex items-center justify-center text-[8px] text-luxury-muted">
-                          {log.userName.charAt(0)}
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-luxury-navy text-white flex items-center justify-center text-xs font-bold border-2 border-black/10 shadow-sm">
+                          {log.userName.charAt(0).toUpperCase()}
                         </div>
-                        {log.userName}
-                      </span>
+                        <div className="flex flex-col">
+                          <span className="font-bold text-xs text-luxury-navy uppercase tracking-tight leading-none mb-1">
+                            {log.userName}
+                          </span>
+                          <span className="text-[9px] text-luxury-muted font-mono leading-none">
+                            ID: {log.userId.slice(-6)}
+                          </span>
+                        </div>
+                      </div>
                     </td>
                     <td className="p-4 border-r border-luxury-border/50">
-                      <span className="text-[9px] font-medium tracking-widest bg-luxury-bg/50 text-luxury-navy px-2.5 py-1 uppercase rounded border border-luxury-border shrink-0">
+                      <span className="text-[10px] font-black tracking-widest bg-luxury-bg/80 text-luxury-navy px-3 py-1.5 uppercase rounded-md border-2 border-black/10 shadow-sm inline-block">
                         {log.action}
                       </span>
                     </td>
-                    <td className="p-4 text-sm text-luxury-muted max-w-md truncate">
+                    <td className="p-4 text-xs font-medium text-luxury-muted max-w-md leading-relaxed">
                       {log.details}
                     </td>
                   </tr>

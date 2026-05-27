@@ -131,7 +131,7 @@ export default function Projects() {
                       >
                         <option value="">Unassigned</option>
                         {users.map(u => (
-                          <option key={u.id} value={u.id}>{u.name}</option>
+                          <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
                         ))}
                       </select>
                    </div>
@@ -415,7 +415,7 @@ export default function Projects() {
                       >
                         <option value="">Unassigned</option>
                         {users.map(u => (
-                          <option key={u.id} value={u.id}>{u.name}</option>
+                          <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
                         ))}
                       </select>
                    </div>
