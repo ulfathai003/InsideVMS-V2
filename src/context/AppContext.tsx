@@ -20,6 +20,7 @@ interface AppContextType extends AppState {
   toggleRole: () => void;
   registerUser: (name: string, email: string, role: 'ADMIN' | 'USER') => void;
   addProject: (p: Project) => Promise<boolean>;
+  updateExpenditure: (id: string, updates: Partial<Expenditure>) => Promise<void>;
   updateProjectProgress: (id: string, progress: number) => void;
   assignProject: (projectId: string, userId: string) => void;
   addProjectLog: (id: string, text: string, amount: number) => void;
@@ -218,6 +219,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       console.error("[VMS] FATAL: Failed to create project:", error);
       alert("Failed to create project: " + (error?.message || String(error)));
       return false;
+    }
+  };
+
+  const updateExpenditure = async (id: string, updates: Partial<Expenditure>) => {
+    try {
+      const expRef = doc(db, 'expenditures', id);
+      await updateDoc(expRef, updates);
+      withLog(state, 'Expenditure Updated', `Updated expenditure: ${id}`);
+    } catch (error) {
+      console.error("Failed to update expenditure", error);
     }
   };
 
