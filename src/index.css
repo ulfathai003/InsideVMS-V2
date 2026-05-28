@@ -31,26 +31,38 @@
 
   /* Neumorphism tokens */
   .neu-flat {
-    @apply bg-neu-bg;
+    background-color: var(--color-neu-bg);
     box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), 
                 -9px -9px 16px var(--color-neu-shadow-light);
   }
 
   .neu-pressed {
-    @apply bg-neu-bg;
+    background-color: var(--color-neu-bg);
     box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), 
                 inset -6px -6px 12px var(--color-neu-shadow-light);
   }
 
   .neu-card {
-    @apply bg-neu-bg p-6 rounded-[32px];
+    background-color: var(--color-neu-bg);
+    padding: 1.5rem;
+    border-radius: 32px;
     box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), 
                 -9px -9px 16px rgba(255, 255, 255, 0.5);
     transition: all 0.3s ease;
   }
 
   .neu-button {
-    @apply font-medium uppercase tracking-widest rounded-[20px] transition-all cursor-pointer bg-neu-bg px-4 py-2 flex items-center justify-center;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background-color: var(--color-neu-bg);
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     box-shadow: 6px 6px 12px var(--color-neu-shadow-dark), 
                 -6px -6px 12px var(--color-neu-shadow-light);
   }
@@ -62,21 +74,39 @@
   }
 
   .neu-input {
-    @apply p-4 bg-neu-bg text-gray-700 font-light focus:outline-none transition-all w-full rounded-[24px];
+    padding: 1rem;
+    background-color: var(--color-neu-bg);
+    color: #374151; /* gray-700 */
+    font-weight: 300;
+    border-radius: 24px;
+    width: 100%;
+    transition: all 0.3s ease;
+    outline: none;
     box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), 
                 inset -6px -6px 12px var(--color-neu-shadow-light);
   }
   
   .neu-accent-button {
-    @apply neu-button bg-accent-blue text-white;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background-color: var(--color-accent-blue);
+    color: white;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     box-shadow: 6px 6px 12px rgba(29, 53, 87, 0.3), 
                 -4px -4px 8px rgba(255, 255, 255, 0.2);
   }
 
-  /* Legacy compatibility shims */
-  .bauhaus-card { @apply neu-card; }
-  .bauhaus-button { @apply neu-button; }
-  .bauhaus-input { @apply neu-input; }
+  /* Legacy compatibility shims - Mapping directly to avoid @apply issues */
+  .bauhaus-card { background-color: var(--color-neu-bg); padding: 1.5rem; border-radius: 32px; box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5); }
+  .bauhaus-button { font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; border-radius: 20px; background-color: var(--color-neu-bg); padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: center; box-shadow: 6px 6px 12px var(--color-neu-shadow-dark), -6px -6px 12px var(--color-neu-shadow-light); }
+  .bauhaus-input { padding: 1rem; background-color: var(--color-neu-bg); border-radius: 24px; box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), inset -6px -6px 12px var(--color-neu-shadow-light); }
 }
 
 body {
