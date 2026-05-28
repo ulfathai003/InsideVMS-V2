@@ -4,11 +4,11 @@
 @theme {
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-bauhaus-red: #E63946;
-  --color-bauhaus-blue: #1D3557;
-  --color-bauhaus-yellow: #FFB703;
-  --color-bauhaus-text: #2D3436;
-  --color-bauhaus-bg: #F4F4F0;
+  --color-neu-bg: #E0E5EC;
+  --color-neu-shadow-dark: #A3B1C6;
+  --color-neu-shadow-light: #FFFFFF;
+  --color-accent-red: #E63946;
+  --color-accent-blue: #1D3557;
 
   --animate-fade-in: fadeIn 0.4s ease-out forwards;
   --animate-slide-up: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -25,72 +25,79 @@
 
 @layer utilities {
   .heavy-text {
-    font-weight: 300;
+    font-weight: 500;
     letter-spacing: -0.01em;
   }
 
-  .bauhaus-card {
-    @apply bg-white border-3 border-black p-6 rounded-[24px];
-    box-shadow: 
-      8px 8px 0px 0px #000000,
-      inset 4px 4px 8px rgba(255, 255, 255, 0.7),
-      inset -4px -4px 8px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Neumorphism tokens */
+  .neu-flat {
+    @apply bg-neu-bg;
+    box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), 
+                -9px -9px 16px var(--color-neu-shadow-light);
   }
 
-  .bauhaus-button {
-    @apply font-light uppercase tracking-widest border-3 border-black rounded-[16px] transition-all cursor-pointer;
-    box-shadow: 
-      4px 4px 0px 0px #000000,
-      inset 4px 4px 6px rgba(255, 255, 255, 0.45),
-      inset -4px -4px 6px rgba(0, 0, 0, 0.2);
-  }
-  
-  .bauhaus-button:active {
-    transform: translate(2px, 2px);
-    box-shadow: 
-      2px 2px 0px 0px #000000,
-      inset 2px 2px 4px rgba(255, 255, 255, 0.45),
-      inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+  .neu-pressed {
+    @apply bg-neu-bg;
+    box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), 
+                inset -6px -6px 12px var(--color-neu-shadow-light);
   }
 
-  .bauhaus-input {
-    @apply p-3 bg-white border-3 border-black text-bauhaus-text font-light focus:outline-none transition-all w-full rounded-[14px];
-    box-shadow: 
-      inset 2px 2px 4px rgba(0, 0, 0, 0.08),
-      inset -2px -2px 4px rgba(255, 255, 255, 0.5);
+  .neu-card {
+    @apply bg-neu-bg p-6 rounded-[32px];
+    box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), 
+                -9px -9px 16px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .neu-button {
+    @apply font-medium uppercase tracking-widest rounded-[20px] transition-all cursor-pointer bg-neu-bg px-4 py-2 flex items-center justify-center;
+    box-shadow: 6px 6px 12px var(--color-neu-shadow-dark), 
+                -6px -6px 12px var(--color-neu-shadow-light);
   }
   
-  .bauhaus-input:focus {
-    @apply border-bauhaus-blue;
-    box-shadow: 
-      0px 0px 0px 4px rgba(29, 53, 87, 0.15),
-      inset 2px 2px 4px rgba(0, 0, 0, 0.08);
+  .neu-button:active {
+    box-shadow: inset 4px 4px 8px var(--color-neu-shadow-dark), 
+                inset -4px -4px 8px var(--color-neu-shadow-light);
+    transform: scale(0.98);
   }
+
+  .neu-input {
+    @apply p-4 bg-neu-bg text-gray-700 font-light focus:outline-none transition-all w-full rounded-[24px];
+    box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), 
+                inset -6px -6px 12px var(--color-neu-shadow-light);
+  }
+  
+  .neu-accent-button {
+    @apply neu-button bg-accent-blue text-white;
+    box-shadow: 6px 6px 12px rgba(29, 53, 87, 0.3), 
+                -4px -4px 8px rgba(255, 255, 255, 0.2);
+  }
+
+  /* Legacy compatibility shims */
+  .bauhaus-card { @apply neu-card; }
+  .bauhaus-button { @apply neu-button; }
+  .bauhaus-input { @apply neu-input; }
 }
 
 body {
-  @apply bg-bauhaus-bg text-black antialiased;
+  @apply bg-neu-bg text-gray-800 antialiased;
 }
 
-@keyframes bauhaus-loader {
-  0% { transform: scale(1) rotate(0deg); border-radius: 0; }
-  25% { transform: scale(0.5) rotate(90deg); border-radius: 50%; background-color: #FFB703; border: 4px solid black; }
-  50% { transform: scale(1) rotate(180deg); border-radius: 0; background-color: #1D3557; border: 4px solid black; }
-  75% { transform: scale(1.5) rotate(270deg); border-radius: 50%; background-color: #E63946; border: 4px solid black; }
-  100% { transform: scale(1) rotate(360deg); border-radius: 0; border: 4px solid black; }
+@keyframes neu-loader {
+  0% { box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), -9px -9px 16px var(--color-neu-shadow-light); }
+  50% { box-shadow: inset 9px 9px 16px var(--color-neu-shadow-dark), inset -9px -9px 16px var(--color-neu-shadow-light); }
+  100% { box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), -9px -9px 16px var(--color-neu-shadow-light); }
 }
 
-.animate-bauhaus {
-  animation: bauhaus-loader 2s infinite cubic-bezier(0.68, -0.55, 0.265, 1.55);
+.animate-neu {
+  animation: neu-loader 2s infinite ease-in-out;
 }
 
 .bg-vms-logo {
-  background-image: url('data:image/svg+xml;utf8,<svg width="400" height="400" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="400" fill="%230f4c81"/><path d="M0 0h400l-200 300L0 0z" fill="%23e63946"/><path d="M220 80l-60 60h40l-20 60 70-70h-40l30-50z" fill="%23fff"/></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg width="400" height="400" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="400" fill="%23E0E5EC"/><path d="M0 0h400l-200 300L0 0z" fill="%23E63946" opacity="0.1"/><path d="M220 80l-60 60h40l-20 60 70-70h-40l30-50z" fill="%231D3557" opacity="0.1"/></svg>');
   background-position: center;
   background-repeat: no-repeat;
   background-size: 50%;
-  opacity: 0.05;
   position: fixed;
   inset: 0;
   z-index: -1;
