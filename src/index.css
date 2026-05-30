@@ -29,17 +29,19 @@
     letter-spacing: -0.01em;
   }
 
-  /* Neumorphism tokens */
+  /* Neumorphism tokens - Pure shadow-based structure, NO BORDERS */
   .neu-flat {
     background-color: var(--color-neu-bg);
     box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), 
                 -9px -9px 16px var(--color-neu-shadow-light);
+    border: none !important;
   }
 
   .neu-pressed {
     background-color: var(--color-neu-bg);
     box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), 
                 inset -6px -6px 12px var(--color-neu-shadow-light);
+    border: none !important;
   }
 
   .neu-card {
@@ -49,6 +51,7 @@
     box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), 
                 -9px -9px 16px rgba(255, 255, 255, 0.5);
     transition: all 0.3s ease;
+    border: none !important;
   }
 
   .neu-button {
@@ -59,12 +62,13 @@
     transition: all 0.3s ease;
     cursor: pointer;
     background-color: var(--color-neu-bg);
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 1.25rem;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 6px 6px 12px var(--color-neu-shadow-dark), 
                 -6px -6px 12px var(--color-neu-shadow-light);
+    border: none !important;
   }
   
   .neu-button:active {
@@ -74,14 +78,15 @@
   }
 
   .neu-input {
-    padding: 1rem;
+    padding: 1.25rem;
     background-color: var(--color-neu-bg);
-    color: #374151; /* gray-700 */
+    color: #374151;
     font-weight: 300;
     border-radius: 24px;
     width: 100%;
     transition: all 0.3s ease;
     outline: none;
+    border: none !important;
     box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), 
                 inset -6px -6px 12px var(--color-neu-shadow-light);
   }
@@ -95,22 +100,40 @@
     cursor: pointer;
     background-color: var(--color-accent-blue);
     color: white;
-    padding: 0.5rem 1rem;
+    padding: 0.75rem 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    border: none !important;
     box-shadow: 6px 6px 12px rgba(29, 53, 87, 0.3), 
                 -4px -4px 8px rgba(255, 255, 255, 0.2);
   }
 
-  /* Legacy compatibility shims - Mapping directly to avoid @apply issues */
-  .bauhaus-card { background-color: var(--color-neu-bg); padding: 1.5rem; border-radius: 32px; box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5); }
-  .bauhaus-button { font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; border-radius: 20px; background-color: var(--color-neu-bg); padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: center; box-shadow: 6px 6px 12px var(--color-neu-shadow-dark), -6px -6px 12px var(--color-neu-shadow-light); }
-  .bauhaus-input { padding: 1rem; background-color: var(--color-neu-bg); border-radius: 24px; box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), inset -6px -6px 12px var(--color-neu-shadow-light); }
+  /* Legacy compatibility mapping - Zero borders */
+  .bauhaus-card { background-color: var(--color-neu-bg); padding: 1.5rem; border-radius: 32px; box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5); border: none !important; }
+  .bauhaus-button { font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; border-radius: 20px; background-color: var(--color-neu-bg); padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: center; box-shadow: 6px 6px 12px var(--color-neu-shadow-dark), -6px -6px 12px var(--color-neu-shadow-light); border: none !important; }
+  .bauhaus-input { padding: 1rem; background-color: var(--color-neu-bg); border-radius: 24px; box-shadow: inset 6px 6px 12px var(--color-neu-shadow-dark), inset -6px -6px 12px var(--color-neu-shadow-light); border: none !important; }
 }
 
 body {
-  @apply bg-neu-bg text-gray-800 antialiased;
+  background-color: var(--color-neu-bg);
+  color: #1f2937;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global scrollbar softening */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-neu-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neu-shadow-dark);
+  border-radius: 10px;
+  border: 3px solid var(--color-neu-bg);
 }
 
 @keyframes neu-loader {
@@ -124,13 +147,12 @@ body {
 }
 
 .bg-vms-logo {
-  background-image: url('data:image/svg+xml;utf8,<svg width="400" height="400" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="400" fill="%23E0E5EC"/><path d="M0 0h400l-200 300L0 0z" fill="%23E63946" opacity="0.1"/><path d="M220 80l-60 60h40l-20 60 70-70h-40l30-50z" fill="%231D3557" opacity="0.1"/></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg width="400" height="400" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="400" fill="%23E0E5EC"/><path d="M0 0h400l-200 300L0 0z" fill="%23E63946" opacity="0.05"/><path d="M220 80l-60 60h40l-20 60 70-70h-40l30-50z" fill="%231D3557" opacity="0.05"/></svg>');
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 50%;
+  background-size: 40%;
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-

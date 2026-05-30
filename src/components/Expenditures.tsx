@@ -7,7 +7,6 @@ import { resizeImage } from '../utils/imageResizer';
 export default function Expenditures() {
   const { expenditures, projects, addExpenditure, deleteExpenditure, updateExpenditure, currentUser } = useAppContext();
   const [showAddForm, setShowAddForm] = useState(false);
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
   const [filterProject, setFilterProject] = useState<string>('all');
   const [filterCategory, setFilterCategory] = useState<string>('all');
   const [filterMonth, setFilterMonth] = useState<string>('all');
@@ -93,54 +92,54 @@ export default function Expenditures() {
   const totalCalculated = filteredExpenditures.reduce((sum, exp) => sum + exp.amount, 0);
 
   return (
-    <div className="space-y-10 animate-fade-in py-6">
+    <div className="space-y-10 animate-fade-in py-6 max-w-7xl mx-auto">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 px-2">
         <div className="space-y-1">
           <h1 className="text-5xl heavy-text uppercase tracking-tighter text-gray-800">Ledger</h1>
-          <p className="text-xs uppercase tracking-[0.3em] font-bold text-gray-400 pl-1">Financial Operations • Inside VMS</p>
+          <p className="text-xs uppercase tracking-[0.3em] font-bold text-gray-400 pl-1">Financial Operations • Institutional Control</p>
         </div>
         
-        <div className="flex gap-4 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
-          <div className="neu-flat px-6 py-3 rounded-[20px] flex flex-col min-w-[140px]">
-             <span className="heavy-text text-[10px] uppercase opacity-50 tracking-widest mb-1">Total Period</span>
-             <span className="font-mono text-xl font-black text-accent-blue flex items-center">
-               <IndianRupee size={16} className="mr-0.5" />
+        <div className="flex gap-4 w-full md:w-auto overflow-x-auto">
+          <div className="neu-flat px-8 py-4 rounded-[24px] flex flex-col min-w-[160px]">
+             <span className="heavy-text text-[9px] uppercase opacity-50 tracking-[0.3em] mb-1">Balance Period</span>
+             <span className="font-mono text-2xl font-black text-accent-blue flex items-center">
+               <IndianRupee size={20} className="mr-1" />
                {totalCalculated.toLocaleString()}
              </span>
           </div>
           
           <button 
             onClick={() => setShowAddForm(!showAddForm)}
-            className={`neu-button px-6 py-4 flex items-center gap-2 font-black ${showAddForm ? 'text-accent-red neu-pressed' : 'text-accent-blue'}`}
+            className="neu-button px-10 py-5 flex items-center gap-2 font-black tracking-widest bg-accent-blue text-white"
           >
             {showAddForm ? 'CANCEL' : '+ NEW ENTRY'}
           </button>
         </div>
       </header>
 
-      {/* NEU FILTERS */}
-      <section className="neu-card grid grid-cols-1 md:grid-cols-3 gap-6 bg-neu-bg/50">
-         <div className="space-y-2">
-           <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 flex items-center gap-2 pl-2">
+      {/* SOFT FILTERS */}
+      <section className="neu-flat p-8 rounded-[32px] grid grid-cols-1 md:grid-cols-3 gap-8">
+         <div className="space-y-3">
+           <label className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 flex items-center gap-2 pl-4">
              <Filter size={12}/> Project Scope
            </label>
            <select 
               value={filterProject} 
               onChange={e => setFilterProject(e.target.value)} 
-              className="neu-input bg-transparent font-medium"
+              className="neu-input font-medium"
            >
               <option value="all">Global View</option>
               {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
            </select>
          </div>
-         <div className="space-y-2">
-           <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 flex items-center gap-2 pl-2">
+         <div className="space-y-3">
+           <label className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 flex items-center gap-2 pl-4">
              <Filter size={12}/> Taxonomy
            </label>
            <select 
               value={filterCategory} 
               onChange={e => setFilterCategory(e.target.value)} 
-              className="neu-input bg-transparent font-medium"
+              className="neu-input font-medium"
            >
               <option value="all">All Sectors</option>
               <option value="Material">Material Supplies</option>
@@ -148,14 +147,14 @@ export default function Expenditures() {
               <option value="Others">General Overheads</option>
            </select>
          </div>
-         <div className="space-y-2">
-           <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 flex items-center gap-2 pl-2">
+         <div className="space-y-3">
+           <label className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 flex items-center gap-2 pl-4">
              <Filter size={12}/> Timeline
            </label>
            <select 
               value={filterMonth} 
               onChange={e => setFilterMonth(e.target.value)} 
-              className="neu-input bg-transparent font-medium"
+              className="neu-input font-medium"
            >
               <option value="all">Full History</option>
               {['01','02','03','04','05','06','07','08','09','10','11','12'].map(m => (
@@ -166,145 +165,134 @@ export default function Expenditures() {
       </section>
 
       {showAddForm && (
-        <div className="neu-card animate-slide-up border-t-4 border-accent-blue">
-           <h2 className="text-2xl heavy-text uppercase tracking-widest mb-8 text-gray-800">Capture Expenditure</h2>
-           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 pl-4">Allocation Details</label>
-                <div className="grid grid-cols-2 gap-4">
+        <div className="neu-card animate-slide-up bg-white/40">
+           <h2 className="text-3xl heavy-text uppercase tracking-tighter mb-12 text-gray-800">Initiate Expenditure</h2>
+           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div className="space-y-3">
+                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 pl-4">Allocation Mapping</label>
+                <div className="grid grid-cols-2 gap-6">
                   <select required value={formData.category} onChange={e=>setFormData({...formData, category: e.target.value as any})} className="neu-input">
                      <option value="Material">Material</option>
                      <option value="Labour">Labour</option>
                      <option value="Others">Others</option>
                   </select>
                   <select required value={formData.projectId} onChange={e=>setFormData({...formData, projectId: e.target.value})} className="neu-input">
-                     <option value="">Choose Project</option>
+                     <option value="">Linked Project</option>
                      {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                   </select>
                 </div>
               </div>
               
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 pl-4">Transaction Hub</label>
+              <div className="space-y-3">
+                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 pl-4">Fiscal Amount</label>
                 <div className="relative">
-                  <IndianRupee size={16} className="absolute left-5 top-1/2 -translate-y-1/2 text-accent-blue" />
-                  <input type="number" step="0.01" required value={formData.amount} onChange={e=>setFormData({...formData, amount: e.target.value})} className="neu-input pl-12 font-mono text-lg font-bold" placeholder="0.00" />
+                  <IndianRupee size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-accent-blue" />
+                  <input type="number" step="0.01" required value={formData.amount} onChange={e=>setFormData({...formData, amount: e.target.value})} className="neu-input pl-14 font-mono text-xl font-bold" placeholder="0.00" />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 pl-4">Payee & Purpose</label>
-                <div className="flex flex-col gap-4">
-                  <input required value={formData.paidTo} onChange={e=>setFormData({...formData, paidTo: e.target.value})} className="neu-input" placeholder="Vendor / Entity Name" />
-                  <input required value={formData.purpose} onChange={e=>setFormData({...formData, purpose: e.target.value})} className="neu-input" placeholder="Specific Utility / Reasoning" />
-                </div>
+              <div className="space-y-3">
+                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 pl-4">Payee Entity</label>
+                <input required value={formData.paidTo} onChange={e=>setFormData({...formData, paidTo: e.target.value})} className="neu-input" placeholder="Vendor / Contractor / Entity" />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 pl-4">Signing Authority</label>
-                <input required value={formData.personName} onChange={e=>setFormData({...formData, personName: e.target.value})} className="neu-input" placeholder="Executor Name" />
+              <div className="space-y-3">
+                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 pl-4">Operational Purpose</label>
+                <input required value={formData.purpose} onChange={e=>setFormData({...formData, purpose: e.target.value})} className="neu-input" placeholder="Detailed logic for payment" />
               </div>
 
-              <div className="md:col-span-2 space-y-4">
-                <div className="neu-pressed p-4 rounded-[20px] flex items-center justify-between">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 px-4">Evidential Support</label>
-                  <input type="file" onChange={handleFileChange} className="text-xs font-mono text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-black file:bg-accent-blue file:text-white hover:file:opacity-80" />
+              <div className="md:col-span-2 space-y-6">
+                <div className="neu-pressed p-6 rounded-[24px] flex items-center justify-between">
+                  <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 px-6">Document Evidence</label>
+                  <input type="file" onChange={handleFileChange} className="text-xs font-mono text-gray-400 file:mr-6 file:py-3 file:px-6 file:rounded-full file:border-0 file:text-[10px] file:font-black file:bg-accent-blue file:text-white" />
                 </div>
                 
-                <div className="flex items-center gap-4 px-4 py-2">
+                <div className="flex items-center gap-6 px-6 py-4">
                   <button 
                     type="button"
                     onClick={() => setFormData({...formData, taxFiled: !formData.taxFiled})}
-                    className={`h-8 w-14 rounded-full p-1 transition-all duration-300 ${formData.taxFiled ? 'bg-accent-blue neu-pressed' : 'bg-gray-300'}`}
+                    className={`h-10 w-18 rounded-full p-1.5 transition-all duration-300 ${formData.taxFiled ? 'bg-accent-blue neu-pressed' : 'bg-gray-300'}`}
                   >
-                    <div className={`h-6 w-6 rounded-full bg-white shadow-md transform transition-transform ${formData.taxFiled ? 'translate-x-6' : 'translate-x-0'}`}></div>
+                    <div className={`h-7 w-7 rounded-full bg-white shadow-xl transform transition-transform ${formData.taxFiled ? 'translate-x-[2rem]' : 'translate-x-0'}`}></div>
                   </button>
-                  <span className="text-[11px] font-black uppercase tracking-widest text-gray-600">Compliance / Tax Filed</span>
+                  <span className="text-xs font-black uppercase tracking-[0.2em] text-gray-600">Tax Compliance Toggle</span>
                 </div>
               </div>
 
-              <button type="submit" className="md:col-span-2 neu-accent-button py-5 text-lg font-black tracking-[0.2em]">
-                VERIFY & COMMIT RECORD
+              <button type="submit" className="md:col-span-2 neu-accent-button py-6 text-xl font-black tracking-[0.5em] hover:scale-[1.01] active:scale-[0.99]">
+                COMMIT RECORD
               </button>
            </form>
         </div>
       )}
 
-      {/* LIST VIEW (NEUMORPHIC TABLE) */}
-      <section className="neu-card p-0 overflow-hidden bg-neu-bg/30">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b-2 border-gray-200">
-                <th className="p-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Timeline</th>
-                <th className="p-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Payee / Project</th>
-                <th className="p-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 text-right">Value</th>
-                <th className="p-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 text-center">Tax Compliance</th>
-                <th className="p-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {filteredExpenditures.length === 0 ? (
-                <tr><td colSpan={5} className="p-20 text-center uppercase tracking-widest text-gray-400 font-black">No Data Points Detected</td></tr>
-              ) : (
-                filteredExpenditures.map((exp) => (
-                  <tr key={exp.id} className="hover:bg-white/30 transition-colors group">
-                    <td className="p-6">
-                      <div className="flex flex-col">
-                        <span className="font-mono text-sm font-bold text-gray-800">{new Date(exp.date).toLocaleDateString()}</span>
-                        <span className="text-[9px] uppercase font-black tracking-wider text-gray-400 mt-1">{exp.category}</span>
-                      </div>
-                    </td>
-                    <td className="p-6">
-                       <div className="flex flex-col gap-1">
-                          <span className="heavy-text text-gray-800 uppercase tracking-tight">{exp.paidTo}</span>
-                          <span className="text-[10px] font-mono font-medium text-accent-blue opacity-70">
-                            {projects.find(p => p.id === exp.projectId)?.name || 'Standalone'}
-                          </span>
-                       </div>
-                    </td>
-                    <td className="p-6 text-right">
-                       <span className="font-mono text-lg font-black text-gray-900">
-                         {exp.amount.toLocaleString()}
-                       </span>
-                    </td>
-                    <td className="p-6">
-                       <div className="flex items-center justify-center gap-4">
-                          <button 
-                            onClick={() => handleInlineUpdate(exp.id, { taxFiled: !exp.taxFiled })}
-                            className={`p-2 rounded-xl transition-all ${exp.taxFiled ? 'text-accent-blue neu-pressed' : 'text-gray-300 neu-flat'}`}
-                            title={exp.taxFiled ? "Mark as Unfiled" : "Mark as Filed"}
-                          >
-                            <CheckCircle size={20} className={exp.taxFiled ? "opacity-100" : "opacity-30"} />
-                          </button>
-                          <div className={`p-2 rounded-xl neu-flat transition-opacity ${submitting === exp.id ? 'opacity-100' : 'opacity-0'}`}>
-                             <div className="h-4 w-4 border-2 border-accent-blue border-t-transparent animate-spin rounded-full"></div>
-                          </div>
-                       </div>
-                    </td>
-                    <td className="p-6 text-right">
-                       <div className="flex items-center justify-end gap-3">
-                          {exp.attachmentData && (
-                            <a href={exp.attachmentData} download={`bill_${exp.id}`} className="p-3 rounded-2xl neu-button text-accent-blue hover:text-accent-red">
-                               <Download size={16} />
-                            </a>
-                          )}
-                          <button 
-                            onClick={() => deleteExpenditure(exp.id)} 
-                            className="p-3 rounded-2xl neu-button text-accent-red opacity-0 group-hover:opacity-100 transition-opacity"
-                          >
-                            <Trash2 size={16} />
-                          </button>
-                       </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+      {/* FEED VIEW (PURE NEUMORPHIC CARDS) */}
+      <section className="space-y-8 pb-20">
+        {filteredExpenditures.length === 0 ? (
+          <div className="neu-flat p-32 rounded-[40px] text-center">
+             <span className="text-xl font-black uppercase tracking-[0.4em] text-gray-400">Ledger Empty</span>
+          </div>
+        ) : (
+          filteredExpenditures.map((exp) => (
+            <div key={exp.id} className="neu-card group hover:bg-white/40 transition-all p-10 flex flex-col md:flex-row items-center gap-12">
+               <div className="w-full md:w-32 flex flex-col items-center md:items-start">
+                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-1">Entry Point</span>
+                  <span className="font-mono text-lg font-black text-gray-800">{new Date(exp.date).toLocaleDateString()}</span>
+                  <span className={`text-[9px] font-black uppercase tracking-widest mt-2 px-3 py-1 rounded-full neu-flat ${exp.category === 'Labour' ? 'text-accent-red' : 'text-accent-blue'}`}>
+                    {exp.category}
+                  </span>
+               </div>
+
+               <div className="flex-1 w-full space-y-2">
+                  <div className="flex justify-between items-start">
+                     <div>
+                        <h3 className="text-2xl heavy-text uppercase tracking-tight text-gray-800 leading-none mb-2">{exp.paidTo}</h3>
+                        <p className="text-sm font-medium text-gray-500 uppercase tracking-widest">{exp.purpose}</p>
+                     </div>
+                     <span className="text-2xl font-mono font-black text-gray-900 bg-neu-bg px-6 py-3 rounded-2xl neu-pressed">
+                       <IndianRupee size={18} className="inline mb-1 mr-1 text-accent-blue" />
+                       {exp.amount.toLocaleString()}
+                     </span>
+                  </div>
+                  <div className="pt-4 flex items-center gap-3">
+                     <Briefcase size={12} className="text-accent-blue" />
+                     <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+                        {projects.find(p => p.id === exp.projectId)?.name || 'Standalone Asset'}
+                     </span>
+                  </div>
+               </div>
+
+               <div className="w-full md:w-auto flex items-center gap-6 justify-center md:justify-end border-t md:border-t-0 md:border-l border-transparent pt-6 md:pt-0 md:pl-10">
+                  <div className="flex flex-col items-center gap-2">
+                     <span className="text-[9px] font-black uppercase tracking-widest text-gray-400">Compliance</span>
+                     <button 
+                       onClick={() => handleInlineUpdate(exp.id, { taxFiled: !exp.taxFiled })}
+                       className={`p-4 rounded-2xl transition-all ${exp.taxFiled ? 'text-accent-blue neu-pressed scale-95' : 'text-gray-300 neu-flat hover:text-gray-600'}`}
+                     >
+                       <CheckCircle size={28} />
+                     </button>
+                  </div>
+
+                  <div className="h-12 w-[1px] bg-gray-200/20 hidden md:block"></div>
+
+                  <div className="flex gap-4">
+                     {exp.attachmentData && (
+                       <a href={exp.attachmentData} download={`bill_${exp.id}`} className="neu-button p-4 text-accent-blue">
+                          <Download size={20} />
+                       </a>
+                     )}
+                     <button 
+                       onClick={() => deleteExpenditure(exp.id)} 
+                       className="neu-button p-4 text-accent-red opacity-0 group-hover:opacity-100 transition-all hover:scale-110"
+                     >
+                       <Trash2 size={20} />
+                     </button>
+                  </div>
+               </div>
+            </div>
+          ))
+        )}
       </section>
     </div>
   );
 }
-
