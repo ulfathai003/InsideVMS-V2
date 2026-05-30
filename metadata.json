@@ -1,6 +1,6 @@
 {
-  "name": "Secure Gateway",
-  "description": "Internal authentication portal with security-hardened authentication rules.",
+  "name": "Inside VMS",
+  "description": "Secure internal CRM and financial ledger for VMS Group. Featuring Neumorphic UI and synchronized expenditure tracking.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
