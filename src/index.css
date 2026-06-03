@@ -117,34 +117,6 @@
     box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5); 
     border: none !important; 
   }
-}
-
-body {
-  background-color: var(--color-neu-bg);
-  color: #1f2937;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Global scrollbar softening */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-neu-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-neu-shadow-dark);
-  border-radius: 10px;
-  border: none !important;
-}
-
-@keyframes neu-loader {
-  0% { box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), -9px -9px 16px var(--color-neu-shadow-light); }
-  50% { box-shadow: inset 9px 9px 16px var(--color-neu-shadow-dark), inset -9px -9px 16px var(--color-neu-shadow-light); }
-  100% { box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), -9px -9px 16px var(--color-neu-shadow-light); }
-}
 
   /* Interactive Neumorphism - Cred style Perspective & Animations */
   .perspective-1000 {
@@ -178,4 +150,31 @@ body {
     background: var(--color-neu-shadow-dark);
     border-radius: 10px;
   }
+}
+
+body {
+  background-color: var(--color-neu-bg);
+  color: #1f2937;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global scrollbar softening */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-neu-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neu-shadow-dark);
+  border-radius: 10px;
+  border: none !important;
+}
+
+@keyframes neu-loader {
+  0% { box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), -9px -9px 16px var(--color-neu-shadow-light); }
+  50% { box-shadow: inset 9px 9px 16px var(--color-neu-shadow-dark), inset -9px -9px 16px var(--color-neu-shadow-light); }
+  100% { box-shadow: 9px 9px 16px var(--color-neu-shadow-dark), -9px -9px 16px var(--color-neu-shadow-light); }
 }
