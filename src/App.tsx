@@ -16,6 +16,7 @@ import Leads from './components/Leads';
 import AdminControl from './components/AdminControl';
 import Expenditures from './components/Expenditures';
 import DocumentGenerator from './components/DocumentGenerator';
+import GstHub from './components/GstHub';
 import { VmsLogo } from './components/VmsLogo';
 
 export default function App() {
@@ -47,7 +48,8 @@ export default function App() {
       case '#invoices': return <Invoices />;
       case '#leads': return <Leads />;
       case '#expenditures': return <Expenditures />;
-      case '#taxes': return <Taxes />;
+      case '#taxes':
+      case '#gst': return <GstHub />;
       case '#vendors': return <Vendors />;
       case '#generator': return <DocumentGenerator />;
       case '#admin': return <AdminControl />;

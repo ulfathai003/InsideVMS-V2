@@ -22,7 +22,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { title: 'Invoices', hash: '#invoices', icon: <Receipt size={18} /> },
     { title: 'Leads', hash: '#leads', icon: <Users size={18} /> },
     { title: 'Ledger', hash: '#expenditures', icon: <IndianRupee size={18} /> },
-    { title: 'Tax Hub', hash: '#taxes', icon: <Shield size={18} /> },
+    { title: 'GST Hub', hash: '#gst', icon: <Shield size={18} /> },
     { title: 'Vendors', hash: '#vendors', icon: <Users size={18} /> },
     { title: 'Docs', hash: '#generator', icon: <FileText size={18} /> },
   ];

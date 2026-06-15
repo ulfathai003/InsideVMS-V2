@@ -57,15 +57,63 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const cachedUser = localStorage.getItem('vms_current_user');
+    const lastActive = localStorage.getItem('vms_last_active');
+    const allowedEmails = ['ulfath397@gmail.com', 'ulfathhh@gmail.com'];
+
     if (cachedUser) {
       try {
         const user = JSON.parse(cachedUser) as User;
+        
+        // 1. Immediate revocation check for old admin
+        if (!allowedEmails.includes(user.email.toLowerCase())) {
+          localStorage.removeItem('vms_current_user');
+          localStorage.removeItem('vms_last_active');
+          setState((s) => ({ ...s, currentUser: null }));
+          return;
+        }
+
+        // 2. 2-hour background session timeout check
+        if (lastActive) {
+          const hoursSinceActive = (Date.now() - parseInt(lastActive)) / (1000 * 60 * 60);
+          if (hoursSinceActive > 2) {
+            localStorage.removeItem('vms_current_user');
+            localStorage.removeItem('vms_last_active');
+            setState((s) => ({ ...s, currentUser: null }));
+            return;
+          }
+        }
+
+        // 3. Mandatory re-login on fresh boot (sessionStorage flag)
+        if (!sessionStorage.getItem('vms_session_active')) {
+          localStorage.removeItem('vms_current_user');
+          setState((s) => ({ ...s, currentUser: null }));
+          return;
+        }
+
         setState((s) => ({ ...s, currentUser: user }));
+        localStorage.setItem('vms_last_active', Date.now().toString());
       } catch (err) {
         localStorage.removeItem('vms_current_user');
       }
     }
   }, []);
+
+  // Update last active timestamp on user interaction
+  useEffect(() => {
+    const updateActivity = () => {
+      if (state.currentUser) {
+        localStorage.setItem('vms_last_active', Date.now().toString());
+      }
+    };
+    window.addEventListener('mousedown', updateActivity);
+    window.addEventListener('keydown', updateActivity);
+    window.addEventListener('touchstart', updateActivity);
+    return () => {
+      window.removeEventListener('mousedown', updateActivity);
+      window.removeEventListener('keydown', updateActivity);
+      window.removeEventListener('touchstart', updateActivity);
+    };
+  }, [state.currentUser]);
 
   useEffect(() => {
     if (!state.currentUser) return;
@@ -95,23 +143,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   };
 
-  const withLog = (s: AppState, action: string, details: string, userOverride?: User) => {
+  const withLog = async (s: AppState, action: string, details: string, userOverride?: User) => {
     const user = userOverride || s.currentUser;
     if (!user) return;
-    const log: ActivityLog = {
+    
+    let deviceLabel = 'Unknown';
+    try {
+      const ua = navigator.userAgent;
+      if (/android/i.test(ua)) deviceLabel = 'Mobile (Android)';
+      else if (/iPhone|iPad|iPod/i.test(ua)) deviceLabel = 'Mobile (iOS)';
+      else if (/windows/i.test(ua)) deviceLabel = 'Desktop (Windows)';
+      else if (/macintosh/i.test(ua)) deviceLabel = 'Desktop (Mac)';
+      else deviceLabel = 'Web Browser';
+    } catch {}
+
+    const log: ActivityLog & { device?: string } = {
       id: 'log_' + Date.now() + Math.random().toString(36).substring(7),
       userId: user.id,
       userName: user.name,
       action,
       details,
+      device: deviceLabel,
       timestamp: new Date().toISOString()
     };
-    setDoc(doc(db, 'logs', log.id), log);
+    await setDoc(doc(db, 'logs', log.id), log);
   };
 
   const login = async (email: string, password: string) => {
     const emailLower = email.trim().toLowerCase();
-    const allowedEmails = ['ulfathai003@gmail.com', 'ulfathhh@gmail.com'];
+    const allowedEmails = ['ulfath397@gmail.com', 'ulfathhh@gmail.com'];
 
     const usersRef = collection(db, 'users');
     const q = query(usersRef, where('email', '==', emailLower));
@@ -129,7 +189,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       appUser = {
         id: newId,
         email: emailLower,
-        name: emailLower === 'ulfathai003@gmail.com' ? 'Ulfath (Admin)' : 'Ulfath',
+        name: emailLower === 'ulfath397@gmail.com' ? 'Ulfath (Admin)' : 'Ulfath',
         role: 'ADMIN',
       };
       
@@ -160,12 +220,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
 
     localStorage.setItem('vms_current_user', JSON.stringify(appUser));
+    localStorage.setItem('vms_last_active', Date.now().toString());
+    sessionStorage.setItem('vms_session_active', 'true');
     setState((s) => ({ ...s, currentUser: appUser }));
     withLog(state, 'Login', `Private user ${appUser.name} logged in successfully.`, appUser);
   };
 
   const logout = async () => {
     localStorage.removeItem('vms_current_user');
+    localStorage.removeItem('vms_last_active');
+    sessionStorage.removeItem('vms_session_active');
     setState((s) => ({ ...s, currentUser: null }));
   };
 
@@ -189,35 +253,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const addProject = async (p: Project): Promise<boolean> => {
     try {
-      console.log("[VMS] Attempting to add project:", JSON.stringify(p));
-      if (!state.currentUser) {
-        alert("ERROR: No user session. Please log out and log back in.");
-        return false;
-      }
-      
+      if (!state.currentUser) return false;
       const projectData = {
-        id: p.id,
-        name: p.name,
-        type: p.type,
-        status: p.status || 'Planning',
-        progress: p.progress || 0,
-        budget: Number(p.budget) || 0,
-        spent: Number(p.spent) || 0,
-        location: p.location || '',
-        assignedUserId: p.assignedUserId || '',
-        logs: [],
-        documents: [],
+        ...p,
         createdAt: new Date().toISOString()
       };
-      
-      console.log("[VMS] Writing to Firestore:", JSON.stringify(projectData));
       await setDoc(doc(db, 'projects', p.id), projectData);
-      console.log("[VMS] Project written to Firestore successfully!");
       withLog(state, 'Project Created', `Created new project: ${p.name}`);
       return true;
     } catch (error: any) {
-      console.error("[VMS] FATAL: Failed to create project:", error);
-      alert("Failed to create project: " + (error?.message || String(error)));
+      console.error("Failed to create project:", error);
       return false;
     }
   };
